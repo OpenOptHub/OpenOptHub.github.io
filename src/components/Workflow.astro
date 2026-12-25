@@ -1,0 +1,131 @@
+---
+import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, Database, FlaskConical, GitFork, ScanLine, ShieldCheck } from '@lucide/astro';
+import { libraries } from '../data/libraries';
+import { metaBench } from '../data/projects';
+
+const stages = [
+  { id: 'algorithms', label: 'Algorithms', name: 'MEALPY', icon: GitFork,
+    description: 'Select versioned optimizer implementations from MEALPY so the algorithm and its configuration can be traced to the exact code used in an experiment.',
+    link: { label: 'MEALPY documentation', href: libraries.mealpy.docs } },
+  { id: 'problems', label: 'Benchmark problems', name: 'OPFUNU', icon: ScanLine,
+    description: 'Define test problems with OPFUNU benchmark functions. Function identifiers, dimensions, and bounds establish the conditions for comparison.',
+    link: { label: 'OPFUNU documentation', href: libraries.opfunu.docs } },
+  { id: 'experiments', label: 'Experiments', name: 'MetaBench', icon: FlaskConical,
+    description: 'Run repeated trials under explicit protocols. MetaBench records experimental settings, evaluation budgets, and trial provenance alongside the measurements.',
+    link: { label: 'MetaBench methodology', href: metaBench.methodology } },
+  { id: 'results', label: 'Results', name: 'MetaBench datasets', icon: Database,
+    description: 'Publish versioned datasets with summaries, run histories, a manifest, and checksums so readers can identify and verify a release.',
+    link: { label: 'MetaBench datasets', href: metaBench.datasets } },
+  { id: 'analysis', label: 'Analysis', name: 'MetaBench workspace', icon: ChartNoAxesCombined,
+    description: 'Inspect performance and compare eligible runs within a matched experimental scope. The project workspace publishes its ranking and statistics methods.',
+    link: { label: 'MetaBench workspace', href: metaBench.website } },
+  { id: 'reproduce', label: 'Reproducible research', name: 'Verification & reuse', icon: ShieldCheck,
+    description: 'Trace conclusions to the code, protocol, and dataset release. Use the same identifiers when verifying a result, extending the experiment, or citing it.',
+    link: { label: 'MetaBench documentation', href: metaBench.documentation } },
+] as const;
+---
+
+<div class="workflow" data-workflow>
+  <ol class="workflow-stages" data-workflow-list aria-label="Optimization research workflow">
+    {stages.map(({ id, label, icon: Icon }) => (
+      <li class="workflow-stage">
+        <a class="stage-link" id={`stage-${id}`} href={`#workflow-${id}`} data-workflow-tab>
+          <span class="stage-icon"><Icon size={21} stroke-width={1.7} aria-hidden="true" /></span>
+          <span class="stage-label">{label}</span>
+        </a>
+        <ArrowRight class="stage-arrow" size={14} aria-hidden="true" />
+      </li>
+    ))}
+  </ol>
+  <div class="workflow-details">
+    {stages.map(({ id, name, icon: Icon, description, link }) => (
+      <section id={`workflow-${id}`} class="workflow-panel" data-workflow-panel aria-labelledby={`stage-${id}`}>
+        <span class="detail-icon"><Icon size={24} stroke-width={1.6} aria-hidden="true" /></span>
+        <div>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          {link.href && <a class="text-link" href={link.href}>{link.label} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-workflow]').forEach((workflow) => {
+    const list = workflow.querySelector('[data-workflow-list]');
+    const tabs = Array.from(workflow.querySelectorAll<HTMLAnchorElement>('[data-workflow-tab]'));
+    const panels = Array.from(workflow.querySelectorAll<HTMLElement>('[data-workflow-panel]'));
+    if (!list || tabs.length === 0 || tabs.length !== panels.length) return;
+
+    list.setAttribute('role', 'tablist');
+    list.querySelectorAll('li').forEach((item) => item.setAttribute('role', 'presentation'));
+
+    function select(index: number, moveFocus: boolean) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+      if (moveFocus) tabs[index].focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panels[index].id);
+      panels[index].setAttribute('role', 'tabpanel');
+      tab.addEventListener('click', (event) => { event.preventDefault(); select(index, true); });
+      tab.addEventListener('keydown', (event) => {
+        const nextPosition = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+        switch (event.key) {
+          case 'ArrowRight':
+          case 'ArrowLeft':
+          case 'Home':
+          case 'End':
+            event.preventDefault();
+            select((nextPosition[event.key] + tabs.length) % tabs.length, true);
+            break;
+          case ' ':
+            event.preventDefault();
+            select(index, true);
+            break;
+        }
+      });
+    });
+
+    const initialHash = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
+    select(Math.max(initialHash, 0), false);
+  });
+</script>
+
+<style>
+  .workflow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .workflow-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: clamp(1.2rem, 3.15vw, 2.3rem) clamp(.6rem, 2.6vw, 1.75rem); list-style: none; }
+  .workflow-stage { position: relative; min-width: 0; }
+  .stage-link { display: flex; flex-direction: column; align-items: center; justify-content: start; gap: .65rem; height: 100%; color: var(--secondary); padding: .2rem .28rem .4rem; border-radius: var(--radius-small); text-align: center; position: relative; z-index: 1; }
+  .stage-icon { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid var(--line-strong); background: var(--surface-raised); border-radius: 50%; color: var(--muted); transition: border-color .18s, color .18s, background-color .18s; }
+  .stage-label { font-family: var(--font-display); font-size: clamp(.87rem, 1.25vw, 1.03rem); font-weight: 630; line-height: 1.17; }
+  .stage-link:hover .stage-icon, .stage-link[aria-selected='true'] .stage-icon { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+  .stage-link[aria-selected='true'] { color: var(--accent); }
+  .stage-link[aria-selected='true'] .stage-icon { box-shadow: 0 0 0 4px var(--accent-wash); }
+  .workflow-stage::after { position: absolute; top: 28px; left: calc(50% + 24px); width: calc(100% - 47px); height: 1px; content: ''; background: var(--line-strong); }
+  .workflow-stage:last-child :global(.stage-arrow), .workflow-stage:last-child::after { display: none; }
+  .workflow-stage :global(.stage-arrow) { position: absolute; z-index: 1; top: 21px; right: -7px; color: var(--muted); background: var(--surface); }
+  .workflow-details { display: grid; border-top: 1px solid var(--line); }
+  .workflow-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-content: start; align-items: start; padding: clamp(1.2rem, 2.8vw, 2rem); }
+  .workflow-panel + .workflow-panel { border-top: 1px solid var(--line); }
+  .workflow-panel p { margin: .45rem 0 .25rem; max-width: 76ch; font-size: .93rem; }
+  .workflow-panel h3 { font-size: 1.35rem; }
+  .workflow-panel .text-link { font-size: .82rem; }
+  .workflow[data-workflow]:has([role='tablist']) .workflow-panel { grid-area: 1 / 1; min-height: 152px; border-top: 0; }
+  .detail-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--mint); background: var(--mint-wash); border-radius: 10px; }
+
+  @media (max-width: 44rem) {
+    .workflow-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 0; }
+    .workflow-stage :global(.stage-arrow) { top: 17px; }
+    .workflow-stage:nth-child(3n)::after, .workflow-stage:nth-child(3n) :global(.stage-arrow) { display: none; }
+    .stage-icon { width: 42px; height: 42px; }
+    .workflow-stage::after { top: 24px; left: calc(50% + 20px); width: calc(100% - 39px); }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+  schemaType?: 'WebPage' | 'AboutPage' | 'CollectionPage';
+}
+
+const { title, description, home, noindex, schemaType = 'WebPage' } = Astro.props;
+const pageTitle = home ? `${site.name} — ${site.fullName}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const origin = new URL('/', Astro.site).href;
+const image = new URL('/brand/social.png', origin).href;
+const imageAlt = 'OpenOptHub wordmark and tagline beside an illustration of search trajectories on an optimization landscape';
+const organizationId = `${origin}#organization`;
+const websiteId = `${origin}#website`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': organizationId, name: site.name, alternateName: site.fullName,
+      url: origin, description: site.mission, slogan: site.tagline, sameAs: [site.github],
+      logo: new URL('/brand/openopthub-light.svg', origin).href,
+    },
+    { '@type': 'WebSite', '@id': websiteId, name: site.name, url: origin, publisher: { '@id': organizationId } },
+    { '@type': schemaType, url: canonical, name: pageTitle, description, isPartOf: { '@id': websiteId }, inLanguage: 'en' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c0d16" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('openopthub-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch { /* Follow the system preference when storage is unavailable. */ }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

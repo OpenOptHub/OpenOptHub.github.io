@@ -1,0 +1,7 @@
+{
+  "title": "MetaBench pilot-002 dataset",
+  "date": "2026-12-25",
+  "kind": "Dataset release",
+  "summary": "The published pilot covers two CEC 2022 functions and includes release metadata and checksums for verification.",
+  "source": "https://openopthub.github.io/MetaBench/metabench/datasets/?release=pilot-002"
+}

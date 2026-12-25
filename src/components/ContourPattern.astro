@@ -1,0 +1,19 @@
+---
+const contours = Array.from({ length: 19 }, (_, ring) => {
+  const radius = 30 + ring * 13.8;
+  const points = Array.from({ length: 104 }, (_, index) => {
+    const angle = index * Math.PI * 2 / 104;
+    const ripple = 1 + .16 * Math.sin(3 * angle + ring * .15) + .09 * Math.cos(2 * angle - ring * .099);
+    const x = 278 + ring * 1.9 + radius * Math.cos(angle) * ripple;
+    const y = 149 + ring * 1.1 + .63 * radius * Math.sin(angle) * ripple;
+    return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+  });
+  return `${points.join('')}Z`;
+});
+---
+<svg viewBox="0 0 590 320" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="currentColor" stroke-width=".8">
+    {contours.map((path, index) => <path d={path} opacity={Math.max(.22, 1 - index * .038)} />)}
+  </g>
+  <circle cx="278" cy="149" r="3" fill="currentColor" />
+</svg>

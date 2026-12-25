@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+import { projects } from '../data/projects';
+---
+
+<SiteLayout title="Projects" description="Explore MetaBench and other OpenOptHub projects that make experimental optimization open and reproducible." schemaType="CollectionPage">
+  <PageIntro section="Projects" title="OpenOptHub projects" description="Open research software and datasets for optimization. MetaBench is our first flagship project." />
+  <section class="shell section" aria-label="Project directory">
+    <div class="grid gap-5">
+      {projects.map((project) => <ProjectFeature project={project} headingLevel={2} showDocumentation />)}
+    </div>
+    <p class="measure ecosystem-link">
+      MEALPY and OPFUNU provide the algorithm and benchmark libraries used by MetaBench.
+    </p>
+    <a class="text-link" href="/ecosystem/#foundations">Explore the foundational libraries <ArrowRight size={16} aria-hidden="true" /></a>
+  </section>
+</SiteLayout>
+
+<style>
+  .ecosystem-link { margin-top: 1.55rem; }
+</style>

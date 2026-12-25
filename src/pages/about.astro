@@ -1,0 +1,40 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CommunityCallout from '../components/CommunityCallout.astro';
+import { site } from '../data/site';
+import { metaBench } from '../data/projects';
+---
+
+<SiteLayout title="About" description="Learn about OpenOptHub, an independent open-science initiative for optimization research." schemaType="AboutPage">
+  <PageIntro section="About" title={site.fullName} description="OpenOptHub is an independent open-science initiative for optimization research." />
+  <section class="shell section about-story" aria-labelledby="mission-title">
+    <div><p class="caps eyebrow">Our mission</p><h2 id="mission-title">{site.tagline}</h2></div>
+    <div class="prose">
+      <p>{site.mission}</p>
+      <p>Optimization research is easier to build on when readers can see which algorithms ran, which assumptions shaped each experiment, and how the evidence was collected. We bring those pieces together through open research projects and public documentation.</p>
+      <p><a class="text-link" href="/research/">Read our research principles <ArrowRight size={16} aria-hidden="true" /></a></p>
+    </div>
+  </section>
+
+  <section class="section section-lined" aria-labelledby="first-project-title">
+    <div class="shell about-story">
+      <div><p class="caps eyebrow">First flagship project</p><h2 id="first-project-title">MetaBench</h2></div>
+      <div class="prose">
+        <p>MetaBench runs metaheuristic optimization benchmarks using MEALPY algorithms and OPFUNU functions. The project site brings together its datasets, experimental methodology, and analysis workspace.</p>
+        <p><a class="text-link" href={metaBench.website}>Visit the MetaBench website <ArrowUpRight size={16} aria-hidden="true" /></a></p>
+      </div>
+    </div>
+  </section>
+  <div class="shell community-about"><CommunityCallout /></div>
+</SiteLayout>
+
+<style>
+  .about-story { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.25rem 3rem; align-items: start; }
+  .about-story h2 { margin-top: .55rem; text-wrap: initial; }
+  .about-story .prose { padding-top: .3rem; }
+  .about-story .prose p:first-child { color: var(--secondary); font-size: 1.03rem; }
+  .community-about { margin-bottom: clamp(4rem, 6vw, 6rem); }
+  @media (max-width: 46rem) { .about-story { grid-template-columns: 1fr; } }
+</style>

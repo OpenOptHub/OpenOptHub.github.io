@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import UpdatesList from '../components/UpdatesList.astro';
+---
+
+<SiteLayout title="Updates" description="Follow verified dataset releases, software updates, and announcements from the OpenOptHub research ecosystem." schemaType="CollectionPage">
+  <PageIntro section="Updates" title="Research updates" description="Dataset releases, library versions, and announcements from across the OpenOptHub ecosystem, with links to their original sources." />
+  <section class="shell section" aria-labelledby="update-history">
+    <div class="section-heading"><h2 id="update-history">Release and announcement history</h2></div>
+    <UpdatesList />
+  </section>
+</SiteLayout>

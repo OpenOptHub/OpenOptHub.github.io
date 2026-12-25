@@ -1,0 +1,30 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { site } from '../data/site';
+import ContourPattern from './ContourPattern.astro';
+import GitHubIcon from './GitHubIcon.astro';
+---
+
+<section class="community" aria-labelledby="community-title">
+  <div class="community-pattern"><ContourPattern /></div>
+  <div class="community-copy">
+    <p class="eyebrow caps">Community</p>
+    <h2 id="community-title">Build with OpenOptHub</h2>
+    <p>Help reproduce a result, improve a research tool, or make our documentation easier to use.</p>
+    <div class="button-row">
+      <a class="button button-primary" href="/contribute/">Contribution guide <ArrowRight size={17} aria-hidden="true" /></a>
+      <a class="button" href={site.github}><GitHubIcon size={17} /> OpenOptHub on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .community { position: relative; isolation: isolate; overflow: clip; padding: clamp(1.5rem, 5vw, 4.2rem); border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius); }
+  .community-copy { position: relative; max-width: 38rem; }
+  .community-copy h2 { margin-top: .7rem; }
+  .community-copy h2 + p { max-width: 46ch; margin-top: .8rem; }
+  .community .button-row { margin-top: 1.35rem; }
+  .community-pattern { position: absolute; inset: -14% -13% -14% 42%; z-index: -1; color: var(--accent); opacity: .4; display: grid; place-items: center; mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .community-pattern :global(svg) { width: 100%; }
+  @media (max-width: 44rem) { .community-pattern { opacity: .19; inset-inline-start: 16%; } }
+</style>

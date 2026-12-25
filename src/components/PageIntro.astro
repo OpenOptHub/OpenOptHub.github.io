@@ -1,0 +1,34 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import ContourPattern from './ContourPattern.astro';
+
+interface Props { section: string; title: string; description: string }
+const { section, title, description } = Astro.props;
+---
+
+<header class="page-intro">
+  <div class="intro-pattern"><ContourPattern /></div>
+  <div class="shell intro-content">
+    <nav class="breadcrumbs caps" aria-label="Breadcrumb">
+      <a href="/">Home</a><ChevronRight size={13} aria-hidden="true" /><span aria-current="page">{section}</span>
+    </nav>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {Astro.slots.has('default') && <div class="button-row intro-actions"><slot /></div>}
+  </div>
+</header>
+
+<style>
+  .page-intro { position: relative; isolation: isolate; overflow: clip; border-bottom: 1px solid var(--line); background: var(--header); }
+  .intro-content { padding-block: clamp(2.5rem, 5vw, 4.7rem) clamp(2.9rem, 5.2vw, 5.2rem); }
+  .breadcrumbs { display: flex; align-items: center; gap: .38rem; color: var(--muted); }
+  .breadcrumbs a { min-height: 28px; display: inline-flex; align-items: center; }
+  .breadcrumbs a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .breadcrumbs span { color: var(--accent); }
+  .intro-content h1 { margin-top: .65rem; max-width: 16ch; font-size: clamp(2.75rem, 5.65vw, 5rem); text-wrap: initial; }
+  .intro-content > p { max-width: 61ch; margin-top: .95rem; font-size: clamp(1rem, 1.55vw, 1.16rem); }
+  .intro-actions { margin-top: 1.2rem; }
+  .intro-pattern { position: absolute; inset: -35% -8% -33% 48%; display: grid; align-items: center; z-index: -1; color: var(--accent); opacity: .43; mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .intro-pattern :global(svg) { width: 100%; }
+  @media (max-width: 48rem) { .intro-pattern { inset: -30% -38% -25% 28%; opacity: .18; } }
+</style>

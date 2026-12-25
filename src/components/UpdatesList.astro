@@ -1,0 +1,47 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { getCollection } from 'astro:content';
+
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const entries = (await getCollection('updates')).sort((a, b) => (
+  b.data.date.localeCompare(a.data.date) || b.id.localeCompare(a.id)
+)).slice(0, limit);
+const formatDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+{entries.length === 0 ? (
+  <p>Updates will appear here as new datasets, software releases, and publications are announced.</p>
+) : (
+  <ul class="updates-list">
+    {entries.map(({ data }) => (
+      <li>
+        <div class="update-meta">
+          <time class="caps" datetime={data.date}>{formatDate.format(new Date(data.date))}</time>
+          <span>{data.kind}</span>
+        </div>
+        <div class="update-body">
+          <h3><a href={data.source}>{data.title} <ArrowUpRight size={17} aria-hidden="true" /></a></h3>
+          <p>{data.summary}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .updates-list { list-style: none; border-top: 1px solid var(--line); }
+  .updates-list li { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(160px, .34fr) 1fr; gap: .55rem 1.6rem; padding-block: 1.25rem; }
+  .update-meta { display: flex; flex-direction: column; align-items: start; justify-content: start; gap: .3rem; padding-top: .15rem; }
+  .update-meta time { color: var(--muted); }
+  .update-meta span { color: var(--accent); font-size: .78rem; font-weight: 560; }
+  .update-body h3 { font-size: 1.3rem; letter-spacing: -.025em; text-wrap: initial; }
+  .update-body h3 a { min-height: 26px; display: inline-flex; align-items: center; gap: .45rem; }
+  .update-body h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .19em; }
+  .update-body h3 :global(svg) { color: var(--accent); }
+  .update-body p { font-size: .91rem; margin-top: .28rem; max-width: 65ch; }
+  @media (max-width: 38rem) {
+    .updates-list li { grid-template-columns: 1fr; }
+    .update-meta { flex-direction: row; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+  }
+</style>

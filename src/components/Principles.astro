@@ -1,0 +1,36 @@
+---
+import { BookOpen, Database, FlaskConical, GitBranch, Handshake, Scale, ShieldCheck } from '@lucide/astro';
+
+const principles = [
+  { title: 'Open science', icon: GitBranch, description: 'Share the software, data, and protocols behind the research.' },
+  { title: 'Reproducibility', icon: FlaskConical, description: 'Record versions, configurations, seeds, and release identifiers.' },
+  { title: 'Fair experimental comparisons', icon: Scale, description: 'Compare runs under matched budgets, problems, and conditions.' },
+  { title: 'Transparent methodology', icon: BookOpen, description: 'Document experimental choices, eligibility rules, and limitations.' },
+  { title: 'Accessible datasets', icon: Database, description: 'Publish discoverable, versioned data with provenance and checksums.' },
+  { title: 'Scientific integrity', icon: ShieldCheck, description: 'Distinguish plans, illustrations, and verified experimental results.' },
+  { title: 'Community collaboration', icon: Handshake, description: 'Invite review, contributions, and replication through public repositories.' },
+] as const;
+---
+
+<ul class="principles-list">
+  {principles.map(({ title, icon: Icon, description }) => (
+    <li>
+      <Icon size={21} stroke-width={1.65} aria-hidden="true" />
+      <div><h3>{title}</h3><p>{description}</p></div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .principles-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; border-top: 1px solid var(--line); }
+  .principles-list li { display: flex; align-items: start; gap: .85rem; padding: .95rem .95rem .95rem 0; border-bottom: 1px solid var(--line); }
+  .principles-list li:nth-child(even) { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+  .principles-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .principles-list li > :global(svg) { color: var(--accent); margin-top: .2rem; }
+  .principles-list h3 { font-size: 1.05rem; letter-spacing: -.016em; text-wrap: initial; }
+  .principles-list p { font-size: .84rem; margin-top: .27rem; }
+  @media (max-width: 38rem) {
+    .principles-list { grid-template-columns: 1fr; }
+    .principles-list li:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+</style>

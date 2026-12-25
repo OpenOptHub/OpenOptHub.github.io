@@ -1,0 +1,81 @@
+---
+import { ArrowUpRight, BookOpen, Database, FlaskConical } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Principles from '../components/Principles.astro';
+import { metaBench } from '../data/projects';
+---
+
+<SiteLayout title="Research" description="Explore OpenOptHub’s research principles, directions, dataset resources, and related publications.">
+  <PageIntro section="Research" title="Research in the open" description="Our work focuses on making optimization experiments easier to compare, verify, and reuse." />
+
+  <section class="shell section research-directions" aria-labelledby="directions-title">
+    <div class="section-heading"><h2 id="directions-title">Research directions</h2></div>
+    <dl class="research-topics">
+      <div><dt>Comparative benchmarking</dt><dd>Compare metaheuristics under matched test functions, evaluation budgets, and experimental settings so that differences in outcomes can be interpreted.</dd></div>
+      <div><dt>Experiment provenance</dt><dd>Make results traceable to an identified dataset, experiment protocol, seeded trials, and pinned software versions.</dd></div>
+      <div><dt>Accessible research tools</dt><dd>Connect versioned data releases with visual analysis, experiment documentation, and verification instructions.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section section-lined" id="datasets" aria-labelledby="datasets-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div>
+          <h2 id="datasets-title">Datasets and methodology</h2>
+          <p>Use MetaBench’s project resources to find published releases, check the scope of a comparison, and locate the metadata needed to reproduce it.</p>
+        </div>
+      </div>
+      <div class="resource-links">
+        <a href={metaBench.datasets}><Database size={21} aria-hidden="true" /><span>Dataset releases</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href={metaBench.methodology}><FlaskConical size={21} aria-hidden="true" /><span>Experimental methodology</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href={`${metaBench.documentation}#verify`}><BookOpen size={21} aria-hidden="true" /><span>Verification guide</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-lined" id="principles" aria-labelledby="principles-title">
+    <div class="shell">
+      <div class="section-heading"><h2 id="principles-title">Research principles</h2></div>
+      <Principles />
+    </div>
+  </section>
+
+  <section class="section section-lined" aria-labelledby="publications-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div><h2 id="publications-title">Related publications</h2><p>Peer-reviewed work on software used in the ecosystem.</p></div>
+      </div>
+      <article class="publication">
+        <p class="caps accent">Journal of Open Research Software · 2024</p>
+        <h3><a href="https://doi.org/10.5334/jors.508">Opfunu: An Open-source Python Library for Optimization Benchmark Functions <ArrowUpRight size={17} aria-hidden="true" /></a></h3>
+        <p>Nguyen Van Thieu · Vol. 12, article 8</p>
+      </article>
+      <a class="text-link citation" href={`${metaBench.documentation}#citation`}>Citing MetaBench and its datasets <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .research-directions { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: start; gap: 0 2rem; }
+  .research-topics { border-top: 1px solid var(--line); }
+  .research-topics > div { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+  .research-topics dt { font: 630 1.18rem/1.35 var(--font-display); color: var(--text); }
+  .research-topics dd { margin-top: .35rem; color: var(--muted); }
+  .resource-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .resource-links a { min-width: 0; min-height: 70px; padding: .7rem; display: flex; align-items: center; gap: .6rem; color: var(--secondary); font-weight: 610; }
+  .resource-links a + a { border-left: 1px solid var(--line); }
+  .resource-links a:hover { color: var(--accent); background: var(--accent-wash); }
+  .resource-links a :global(svg) { color: var(--accent); }
+  .resource-links a :global(svg:last-child) { margin-left: auto; }
+  .publication { border-block: 1px solid var(--line); padding-block: 1.15rem; }
+  .publication h3 { margin-block: .42rem; text-wrap: initial; }
+  .publication h3 :global(svg) { display: inline; color: var(--accent); }
+  .publication h3 a:hover { text-decoration: underline; text-underline-offset: .18em; }
+  .publication h3 + p { font-size: .9rem; }
+  .citation { margin-top: .8rem; }
+  @media (max-width: 50rem) {
+    .research-directions, .resource-links { grid-template-columns: 1fr; }
+    .resource-links a + a { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>

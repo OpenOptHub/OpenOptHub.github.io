@@ -1,0 +1,18 @@
+---
+interface Props {
+  size?: number;
+  dark?: string;
+  light?: string;
+}
+
+const {
+  size = 38,
+  dark = '/brand/openopthub-dark.svg',
+  light = '/brand/openopthub-light.svg',
+} = Astro.props;
+---
+
+<span class="brand-mark" aria-hidden="true">
+  <img class="mark-dark" src={dark} width={size} height={size} alt="" />
+  <img class="mark-light" src={light} width={size} height={size} alt="" />
+</span>

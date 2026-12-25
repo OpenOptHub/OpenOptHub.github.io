@@ -1,0 +1,101 @@
+---
+import { ArrowUpRight, Menu, Moon, Sun, X } from '@lucide/astro';
+import { navigation, site } from '../data/site';
+import BrandMark from './BrandMark.astro';
+import GitHubIcon from './GitHubIcon.astro';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="shell site-bar">
+    <a class="wordmark" href="/" aria-label="OpenOptHub home">
+      <BrandMark />
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      {navigation.map(({ href, label }) => (
+        <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-github" href={site.github} aria-label="OpenOptHub on GitHub">
+        <GitHubIcon size={16} /><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle disabled aria-label="Switch color theme">
+        <Sun class="switch-to-light" size={18} aria-hidden="true" />
+        <Moon class="switch-to-dark" size={18} aria-hidden="true" />
+      </button>
+      <details class="mobile-menu" data-mobile-menu>
+        <summary class="icon-button" aria-label="Site menu">
+          <Menu class="menu-open" size={21} aria-hidden="true" />
+          <X class="menu-close" size={21} aria-hidden="true" />
+        </summary>
+        <nav class="mobile-links" aria-label="Mobile navigation">
+          {navigation.map(({ href, label }) => (
+            <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+          ))}
+          <a href={site.github}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const themeKey = 'openopthub-theme';
+
+  function currentTheme() {
+    return root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
+  }
+
+  function updateThemeControl() {
+    const theme = currentTheme();
+    const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
+    themeToggle?.setAttribute('aria-label', label);
+    themeColor?.setAttribute('content', theme === 'dark' ? '#0c0d16' : '#f8f8fc');
+  }
+
+  function applyStoredTheme(theme: string | null) {
+    if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    updateThemeControl();
+  }
+
+  if (themeToggle) {
+    updateThemeControl();
+    themeToggle.disabled = false;
+    themeToggle.addEventListener('click', () => {
+      const theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try { window.localStorage.setItem(themeKey, theme); } catch { /* The preference still applies on this page. */ }
+      updateThemeControl();
+    });
+    systemTheme.addEventListener('change', updateThemeControl);
+    window.addEventListener('storage', (event) => {
+      if (event.key === themeKey || event.key === null) applyStoredTheme(event.newValue);
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      try { applyStoredTheme(window.localStorage.getItem(themeKey)); } catch { /* Keep this page's theme. */ }
+    });
+  }
+
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  if (menu) {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+</script>

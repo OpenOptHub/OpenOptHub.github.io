@@ -1,0 +1,11 @@
+{
+  "release": "pilot-002",
+  "scope": "Pilot dataset",
+  "published": "2026-12-25",
+  "source": "https://openopthub.github.io/MetaBench/metabench/datasets/?release=pilot-002",
+  "figures": [
+    { "value": 3, "label": "MEALPY implementations" },
+    { "value": 2, "label": "benchmark functions" },
+    { "value": 18, "label": "successful trials" }
+  ]
+}

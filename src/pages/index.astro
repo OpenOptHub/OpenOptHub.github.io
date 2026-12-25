@@ -1,0 +1,124 @@
+---
+import { ArrowRight, ArrowUpRight, Database, Earth, GitFork } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Landscape from '../components/Landscape.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+import Workflow from '../components/Workflow.astro';
+import Principles from '../components/Principles.astro';
+import UpdatesList from '../components/UpdatesList.astro';
+import CommunityCallout from '../components/CommunityCallout.astro';
+import { featuredProjects, metaBench } from '../data/projects';
+import { site } from '../data/site';
+---
+
+<SiteLayout title={site.name} description={site.mission} home>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="caps eyebrow">{site.fullName}</p>
+        <h1 id="hero-title"><span>Advancing</span> <span>optimization through</span> <em>open science.</em></h1>
+        <p class="hero-description">OpenOptHub connects open algorithms, reproducible experiments, and scientific datasets to make optimization research more accessible, transparent, and impactful.</p>
+        <div class="button-row hero-actions">
+          <a class="button button-primary" href={metaBench.website}>Explore MetaBench <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a class="button button-subtle" href="/ecosystem/">Explore our research ecosystem <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <Landscape />
+    </div>
+  </section>
+
+  <div class="mission-strip">
+    <div class="shell mission-inner">
+      <a href="/ecosystem/#foundations"><GitFork size={21} stroke-width={1.7} aria-hidden="true" /> Open Algorithms.</a>
+      <a href="/research/#datasets"><Database size={20} stroke-width={1.7} aria-hidden="true" /> Open Data.</a>
+      <a href="/research/#principles"><Earth size={20} stroke-width={1.7} aria-hidden="true" /> Open Science.</a>
+    </div>
+  </div>
+
+  <section class="shell section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title">Featured project</h2>
+      <a class="text-link" href="/projects/">All projects <ArrowRight size={17} aria-hidden="true" /></a>
+    </div>
+    <div class="grid gap-5">
+      {featuredProjects.map((project) => <ProjectFeature project={project} />)}
+    </div>
+  </section>
+
+  <section class="section section-lined ecosystem-home" aria-labelledby="ecosystem-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div>
+          <p class="caps eyebrow">Research ecosystem</p>
+          <h2 id="ecosystem-title">From algorithms to evidence</h2>
+          <p>MEALPY supplies algorithms, OPFUNU defines benchmark problems, and MetaBench turns standardized trials into datasets and analyses.</p>
+        </div>
+        <a class="text-link" href="/ecosystem/">Explore the ecosystem <ArrowRight size={17} aria-hidden="true" /></a>
+      </div>
+      <Workflow />
+    </div>
+  </section>
+
+  <section class="shell section principles-home" aria-labelledby="principles-title">
+    <div>
+      <p class="caps eyebrow">How we work</p>
+      <h2 id="principles-title">Research principles</h2>
+      <a class="text-link" href="/research/">Explore our research <ArrowRight size={17} aria-hidden="true" /></a>
+    </div>
+    <Principles />
+  </section>
+
+  <section class="section section-lined" aria-labelledby="updates-title">
+    <div class="shell">
+      <div class="section-heading">
+        <h2 id="updates-title">Latest updates</h2>
+        <a class="text-link" href="/updates/">All updates <ArrowRight size={17} aria-hidden="true" /></a>
+      </div>
+      <UpdatesList limit={3} />
+    </div>
+  </section>
+
+  <div class="shell community-home"><CommunityCallout /></div>
+</SiteLayout>
+
+<style>
+  .home-hero { position: relative; isolation: isolate; overflow: clip; background: var(--bg); }
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(ellipse at 74% 44%, light-dark(#d5c7f648, #644bb724), transparent 62%);
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .955fr) minmax(0, 1.045fr); align-items: center; gap: clamp(1.7rem, 4.2vw, 3.9rem); padding-block: clamp(2.6rem, 4.4vw, 4.25rem) clamp(3rem, 4.5vw, 4.35rem); }
+  .hero-copy { container-type: inline-size; }
+  .hero-copy h1 { font-size: clamp(1.9rem, 10.85cqw, 5rem); letter-spacing: -.066em; line-height: 1.04; text-wrap: initial; margin-top: .85rem; }
+  .hero-copy h1 > span { display: block; }
+  .hero-copy em { display: block; color: var(--accent); font-style: normal; }
+  .hero-description { margin-top: 1.37rem; max-width: 48ch; font-size: clamp(.97rem, 1.32vw, 1.105rem); line-height: 1.68; }
+  .hero-actions { margin-top: 1.55rem; gap: .65rem .7rem; }
+  .mission-strip { border-block: 1px solid var(--line); background: var(--header); }
+  .mission-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mission-inner a { display: flex; align-items: center; justify-content: center; gap: .65rem; padding: 1rem .5rem; min-height: 62px; color: var(--secondary); font-family: var(--font-display); font-size: clamp(.88rem, 1.48vw, 1rem); font-weight: 630; }
+  .mission-inner a:hover { color: var(--accent); background: var(--accent-wash); }
+  .mission-inner a + a { border-left: 1px solid var(--line); }
+  .mission-inner :global(svg) { color: var(--mint); }
+  .ecosystem-home { background: var(--header); }
+  .principles-home { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: start; gap: 1.4rem clamp(2rem, 4.5vw, 5rem); padding-top: clamp(3.2rem, 5.7vw, 5rem); }
+  .principles-home h2 { margin: .55rem 0 .85rem; max-width: 10ch; text-wrap: initial; }
+  .community-home { padding-bottom: clamp(4rem, 6.5vw, 6.5rem); }
+
+  @media (max-width: 55rem) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-copy { max-width: 37rem; }
+    .hero-copy h1 { font-size: clamp(1.9rem, 10.85cqw, 4.35rem); }
+    .principles-home { grid-template-columns: 1fr; }
+    .principles-home h2 { max-width: none; }
+  }
+  @media (max-width: 32rem) {
+    .hero-grid { padding-top: 2.45rem; gap: 1.7rem; }
+    .hero-description { margin-top: 1rem; }
+    .hero-actions { margin-top: 1.25rem; }
+    .mission-inner a { flex-direction: column; gap: .3rem; text-align: center; line-height: 1.25; padding: .65rem .3rem; }
+  }
+</style>
